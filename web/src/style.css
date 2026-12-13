@@ -1,0 +1,274 @@
+:root {
+  font-family:
+    "DM Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #252b29;
+  background: #f6f6f1;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  min-width: 300px;
+}
+#root {
+  max-width: 970px;
+  padding: 0 38px;
+  margin: auto;
+}
+header,
+footer,
+.track-title,
+.progress {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 83px;
+  border-bottom: 1px solid #d5d9d0;
+  justify-content: space-between;
+}
+.wordmark {
+  font-size: 22px;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wordmark b {
+  border-radius: 10px;
+  background: #203c32;
+  color: #c9f681;
+  width: 38px;
+  height: 38px;
+  text-align: center;
+  font-size: 37px;
+  line-height: 32px;
+}
+button,
+a {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #438224;
+  outline-offset: 3px;
+}
+nav {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #c9cdc5;
+  border-radius: 24px;
+}
+nav button {
+  border: 0;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #435049;
+}
+nav [aria-pressed="true"] {
+  color: white;
+  background: #254238;
+}
+main {
+  max-width: 740px;
+  margin: clamp(44px, 8vh, 92px) auto 70px;
+}
+h1 {
+  font-size: clamp(35px, 5.7vw, 62px);
+  line-height: 1.13;
+  margin: 0;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.intro {
+  font-size: 17px;
+  color: #526057;
+  margin: 13px 0 32px;
+}
+.dropzone {
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #fff;
+  border: 1.5px dashed #92a497;
+  border-radius: 22px;
+  color: #546359;
+}
+.dropzone.over {
+  background: #e5f5d9;
+  border-color: #35712e;
+}
+.upload-symbol {
+  border-radius: 16px;
+  background: #e6f0d9;
+  color: #305239;
+  padding: 7px 15px;
+  font-size: 30px;
+  line-height: 1.3;
+  margin-bottom: 5px;
+}
+.primary,
+.download {
+  border-radius: 10px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.primary {
+  background: #23483a;
+  color: white;
+  border: 0;
+  padding: 12px 24px;
+}
+.dropzone small,
+.note,
+.track-title small {
+  color: #626a63;
+  font-size: 13px;
+}
+.status,
+.track {
+  background: #fff;
+  padding: 20px 22px;
+  border: 1px solid #d5dad1;
+  border-radius: 15px;
+}
+.file {
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+.status strong {
+  display: inline-block;
+  font-size: 14px;
+  color: #506354;
+  margin-top: 8px;
+}
+.progress {
+  gap: 12px;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.progress progress {
+  width: 100%;
+  accent-color: #477841;
+}
+.results h2 {
+  font-size: 22px;
+  margin: 25px 0 12px;
+}
+.track {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  margin: 10px 0;
+}
+.track-title {
+  grid-column: 1/-1;
+  gap: 10px;
+}
+.track-title h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.track-title small {
+  margin-left: auto;
+}
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 100%;
+  background: #708c4e;
+}
+.d1 {
+  background: #cb946b;
+}
+.track audio {
+  width: 100%;
+  height: 36px;
+  min-width: 0;
+}
+.download {
+  padding: 8px 14px;
+  color: #254238;
+  background: #e8efdf;
+  font-size: 14px;
+  align-self: center;
+}
+.secondary,
+footer button {
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  color: #354c40;
+  padding: 8px 0;
+}
+.error {
+  color: #9f3327;
+}
+.note {
+  margin-top: 15px;
+}
+footer {
+  border-top: 1px solid #d5d9d0;
+  padding: 14px 0 32px;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 12px;
+}
+footer a {
+  color: #616c62;
+  text-decoration: none;
+}
+footer button {
+  flex-shrink: 0;
+}
+dialog {
+  max-width: min(460px, 90vw);
+  border: 1px solid #c3cbbf;
+  border-radius: 16px;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #17251c66;
+}
+dialog p {
+  line-height: 1.6;
+}
+@media (max-width: 560px) {
+  #root {
+    padding: 0 18px;
+  }
+  header {
+    height: 65px;
+  }
+  main {
+    margin: 46px auto;
+  }
+  .track {
+    grid-template-columns: 1fr;
+  }
+  .download {
+    justify-self: start;
+  }
+  .dropzone {
+    min-height: 240px;
+  }
+  .intro {
+    font-size: 15px;
+  }
+  .track-title small {
+    font-size: 11px;
+  }
+  footer {
+    align-items: flex-start;
+  }
+}

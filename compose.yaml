@@ -1,0 +1,33 @@
+name: svr
+x-common: &backend
+  env_file: .env
+  restart: unless-stopped
+  volumes:
+    - svr-data:/data
+services:
+  api:
+    <<: *backend
+    build: {context: ., target: api}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health',timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+  worker:
+    <<: *backend
+    build: {context: ., target: worker}
+    volumes:
+      - svr-data:/data
+      - ./models:/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/data/worker.pulse').st_mtime < int(os.getenv('SVR_JOB_TIMEOUT','1200'))+90"]
+      interval: 45s
+      start_period: 60s
+    stop_grace_period: 30s
+  web:
+    build: {context: ., target: web}
+    restart: unless-stopped
+    depends_on: {api: {condition: service_healthy}}
+    ports: ["127.0.0.1:8080:80"]
+volumes:
+  svr-data:
